@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Aktuální týden</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: #000000;
+            margin: 10px;
+            padding: 0;
+            line-height: 1.4;
+        }
+        .header {
+            font-size: 16px;
+        }
+        .week-number {
+            font-size: 42px;
+            font-weight: bold;
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+        .week-range {
+            font-size: 16px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">Today is week number</div>
+    <div class="week-number" id="weekNum"></div>
+    <div class="week-range" id="weekRange"></div>
+
+    <script>
+        function getISOWeek(date) {
+            var d = new Date(date.getTime());
+            d.setHours(0, 0, 0, 0);
+            d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7);
+            var yearStart = new Date(d.getFullYear(), 0, 1);
+            return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+        }
+
+        function getWeekRange(date) {
+            var d = new Date(date.getTime());
+            var day = d.getDay();
+            var diffToMonday = d.getDate() - day + (day === 0 ? -6 : 1);
+            var monday = new Date(d.setDate(diffToMonday));
+            var sunday = new Date(monday.getTime());
+            sunday.setDate(monday.getDate() + 6);
+
+            var options = { day: 'numeric', month: 'numeric' };
+            var mondayStr = monday.toLocaleDateString('cs-CZ', options);
+            var sundayStr = sunday.toLocaleDateString('cs-CZ', options);
+
+            return mondayStr + ' - ' + sundayStr;
+        }
+
+        var today = new Date();
+        document.getElementById('weekNum').innerText = getISOWeek(today);
+        document.getElementById('weekRange').innerText = getWeekRange(today);
+    </script>
+
+</body>
+</html>
